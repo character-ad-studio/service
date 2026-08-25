@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Character Ad Studio | AI 3D Character Ads</title>
+<meta name="description" content="Turn your brand into a character people remember. Custom AI-powered 3D character advertising videos for brands, products and businesses.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --navy:#0A2E73;
+    --pink:#FF5C8A;
+    --white:#FFFFFF;
+    --blue:#F4F8FC;
+    --pink-light:#FFF3F7;
+    --text:#172033;
+    --muted:#667085;
+    --border:#E5EAF1;
+    --dark:#071B42;
+    --shadow:0 20px 50px rgba(10,46,115,.10);
+    --radius:22px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+#brief{
+    scroll-margin-top:100px;
+    position:relative;
+}
+body{
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:var(--white);
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(1120px,92%);
+    margin:auto;
+}
+
+section{
+    padding:90px 0;
+}
+
+h1,h2,h3{
+    color:var(--navy);
+    line-height:1.15;
+    letter-spacing:-.03em;
+}
+
+p{
+    color:var(--muted);
+}
+
+/* NAVIGATION */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-weight:800;
+    font-size:1.05rem;
+    color:var(--navy);
+    letter-spacing:.04em;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    list-style:none;
+}
+
+.nav-links a{
+    font-size:.88rem;
+    font-weight:600;
+    color:var(--navy);
+}
+
+.nav-links a:hover{
+    color:var(--pink);
+}
+
+.nav-button{
+    background:var(--navy);
+    color:white;
+    padding:11px 18px;
+    border-radius:9px;
+    font-size:.85rem;
+    font-weight:700;
+}
+
+/* BUTTONS */
+
+.btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:16px 26px;
+    border-radius:10px;
+    font-weight:800;
+    font-size:.9rem;
+    border:none;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.btn-primary{
+    background:var(--pink);
+    color:white;
+    box-shadow:0 10px 25px rgba(255,92,138,.25);
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(255,92,138,.35);
+}
+
+.btn-outline{
+    border:2px solid var(--navy);
+    color:var(--navy);
+    background:white;
+}
+
+.btn-outline:hover{
+    background:var(--navy);
+    color:white;
+}
+
+.eyebrow{
+    display:inline-block;
+    color:var(--pink);
+    font-size:.78rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    margin-bottom:14px;
+}
+
+/* HERO */
+
+.hero{
+    background:
+        radial-gradient(circle at 80% 20%,rgba(255,92,138,.13),transparent 30%),
+        var(--blue);
+    padding:90px 0 100px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:70px;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:clamp(2.7rem,5vw,4.7rem);
+    margin-bottom:24px;
+}
+
+.hero h1 span{
+    color:var(--pink);
+}
+
+.hero-lead{
+    font-size:1.18rem;
+    max-width:650px;
+    margin-bottom:14px;
+}
+
+.hero-support{
+    font-size:.95rem;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.hero-proof{
+    margin-top:24px;
+    font-size:.78rem;
+    font-weight:600;
+}
+
+.hero-video{
+    background:var(--dark);
+    border-radius:28px;
+    padding:12px;
+    box-shadow:var(--shadow);
+}
+
+.video-placeholder{
+    height:500px;
+    border-radius:20px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        radial-gradient(circle at 50% 35%,rgba(255,92,138,.55),transparent 30%),
+        linear-gradient(160deg,#173B83,#071B42);
+}
+
+.video-label{
+    position:absolute;
+    top:18px;
+    left:18px;
+    background:white;
+    color:var(--navy);
+    padding:7px 13px;
+    border-radius:30px;
+    font-size:.72rem;
+    font-weight:800;
+}
+
+.play{
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    background:var(--pink);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 40px rgba(255,92,138,.5);
+}
+
+.play:after{
+    content:"";
+    margin-left:5px;
+    width:0;
+    height:0;
+    border-top:11px solid transparent;
+    border-bottom:11px solid transparent;
+    border-left:17px solid white;
+}
+
+.video-caption{
+    text-align:center;
+    color:white;
+    padding:14px 5px 4px;
+    font-size:.8rem;
+}
+
+/* SOCIAL PROOF STRIP */
+
+.trust{
+    padding:25px 0;
+    border-bottom:1px solid var(--border);
+    text-align:center;
+}
+
+.trust p{
+    font-size:.78rem;
+    font-weight:700;
+    color:#8A94A6;
+}
+
+/* PROBLEM */
+
+.problem{
+    background:white;
+}
+
+.section-title{
+    max-width:750px;
+    margin:0 auto 55px;
+    text-align:center;
+}
+
+.section-title h2{
+    font-size:clamp(2rem,4vw,3rem);
+    margin-bottom:16px;
+}
+
+.section-title p{
+    font-size:1.05rem;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.card{
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:34px 28px;
+    background:white;
+}
+
+.card:hover{
+    box-shadow:var(--shadow);
+    transform:translateY(-4px);
+    transition:.25s;
+}
+
+.card-number{
+    color:var(--pink);
+    font-size:.8rem;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.card h3{
+    font-size:1.2rem;
+    margin-bottom:12px;
+}
+
+/* SOLUTION */
+
+.solution{
+    background:var(--blue);
+}
+
+.solution-box{
+    background:white;
+    border-radius:28px;
+    padding:55px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.solution-box h2{
+    font-size:2.4rem;
+    margin-bottom:18px;
+}
+
+.highlight{
+    background:var(--pink-light);
+    border-left:4px solid var(--pink);
+    padding:20px;
+    margin-top:25px;
+    border-radius:12px;
+    font-weight:700;
+    color:var(--navy);
+}
+
+.solution-list{
+    list-style:none;
+}
+
+.solution-list li{
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+    font-weight:700;
+    color:var(--navy);
+}
+
+.solution-list li:before{
+    content:"✓";
+    color:var(--pink);
+    font-weight:900;
+    margin-right:12px;
+}
+
+/* AVA CASE STUDY */
+
+.case{
+    background:white;
+}
+
+.case-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.case-image{
+    min-height:500px;
+    border-radius:28px;
+    background:
+        radial-gradient(circle at 50% 35%,rgba(255,92,138,.5),transparent 28%),
+        linear-gradient(150deg,#123B82,#081A3D);
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.case-image:after{
+    content:"AVA";
+    position:absolute;
+    bottom:-25px;
+    right:20px;
+    font-size:7rem;
+    font-weight:900;
+    color:rgba(255,255,255,.05);
+}
+
+.case-play{
+    width:82px;
+    height:82px;
+    border-radius:50%;
+    background:var(--pink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.case-content h2{
+    font-size:2.8rem;
+    margin-bottom:18px;
+}
+
+.case-tag{
+    color:var(--pink);
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+/* SERVICES */
+
+.services{
+    background:var(--blue);
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid var(--border);
+}
+
+.service h3{
+    font-size:1.05rem;
+    margin-bottom:10px;
+}
+
+/* AUDIENCE */
+
+.audience{
+    background:white;
+}
+
+.audience-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.audience-item{
+    background:var(--blue);
+    border-radius:14px;
+    padding:22px;
+    text-align:center;
+    font-weight:800;
+    color:var(--navy);
+}
+
+/* PROCESS */
+
+.process{
+    background:var(--blue);
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.step{
+    background:white;
+    border-radius:18px;
+    padding:28px 22px;
+    border:1px solid var(--border);
+}
+
+.step-number{
+    font-size:1.8rem;
+    font-weight:900;
+    color:var(--pink);
+    margin-bottom:14px;
+}
+
+.step h3{
+    font-size:1.05rem;
+    margin-bottom:10px;
+}
+
+/* DELIVERABLES */
+
+.deliverables{
+    background:white;
+}
+
+.deliverable-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.checklist{
+    display:grid;
+    gap:12px;
+    margin-top:25px;
+}
+
+.check{
+    background:var(--blue);
+    padding:14px 18px;
+    border-radius:10px;
+    font-weight:700;
+    color:var(--navy);
+}
+
+.check:before{
+    content:"✓";
+    color:var(--pink);
+    margin-right:10px;
+    font-weight:900;
+}
+
+.deliverable-card{
+    background:var(--navy);
+    color:white;
+    padding:50px;
+    border-radius:28px;
+}
+
+.deliverable-card h3{
+    color:white;
+    font-size:2rem;
+    margin-bottom:18px;
+}
+
+.deliverable-card p{
+    color:rgba(255,255,255,.8);
+}
+/* OFFER */
+
+.offer{
+    background:var(--blue);
+}
+
+.offer-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:50px;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:50px;
+    align-items:center;
+    box-shadow:var(--shadow);
+}
+
+.offer-label{
+    display:inline-block;
+    color:var(--pink);
+    font-size:.75rem;
+    font-weight:800;
+    letter-spacing:.12em;
+    margin-bottom:14px;
+}
+
+.offer-content h3{
+    color:var(--navy);
+    font-size:2rem;
+    margin-bottom:14px;
+}
+
+.offer-content > p{
+    max-width:620px;
+}
+
+.offer-checklist{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:25px;
+}
+
+.offer-checklist div{
+    background:var(--blue);
+    padding:12px 14px;
+    border-radius:9px;
+    color:var(--navy);
+    font-size:.88rem;
+    font-weight:700;
+}
+
+.offer-price{
+    background:var(--navy);
+    color:white;
+    padding:35px 28px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.offer-price span{
+    display:block;
+    color:rgba(255,255,255,.7);
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.12em;
+    margin-bottom:8px;
+}
+
+.offer-price strong{
+    display:block;
+    color:white;
+    font-size:3.4rem;
+    line-height:1;
+    margin-bottom:15px;
+}
+
+.offer-price p{
+    color:rgba(255,255,255,.72);
+    font-size:.78rem;
+    margin-bottom:22px;
+}
+
+.offer-price .btn{
+    width:100%;
+}
+/* CTA */
+
+.cta{
+    background:
+        radial-gradient(circle at 50% 0%,rgba(255,92,138,.25),transparent 35%),
+        var(--navy);
+    text-align:center;
+    color:white;
+}
+
+.cta h2{
+    color:white;
+    font-size:clamp(2.2rem,4vw,3.5rem);
+    max-width:800px;
+    margin:0 auto 18px;
+}
+
+.cta p{
+    color:rgba(255,255,255,.8);
+    max-width:650px;
+    margin:0 auto 30px;
+}
+.cta .btn-primary{
+    min-width:240px;
+}
+
+.cta-note{
+    margin-top:16px;
+    font-size:.78rem;
+    color:rgba(255,255,255,.65);
+}
+    
+/* FORM */
+
+.form-section{
+    background:var(--blue);
+}
+
+.form-box{
+    max-width:760px;
+    margin:auto;
+    background:white;
+    border-radius:28px;
+    padding:50px;
+    box-shadow:var(--shadow);
+}
+
+.form-box h2{
+    text-align:center;
+    font-size:2.2rem;
+    margin-bottom:10px;
+}
+
+.form-intro{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:.82rem;
+    font-weight:800;
+    color:var(--navy);
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font:inherit;
+    outline:none;
+}
+
+.form-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:var(--pink);
+}
+
+.form-submit{
+    width:100%;
+    margin-top:8px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#06142E;
+    padding:45px 0 25px;
+    text-align:center;
+}
+
+footer p{
+    color:rgba(255,255,255,.55);
+    font-size:.78rem;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-grid,
+.solution-box,
+.case-grid,
+.deliverable-grid,
+.offer-card{
+    grid-template-columns:1fr;
+}
+
+    .cards,
+    .service-grid,
+    .audience-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .steps{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero{
+        padding:65px 0;
+    }
+
+    .hero-video{
+        max-width:600px;
+        margin:auto;
+    }
+
+    .solution-box{
+        padding:35px;
+    }
+}
+
+@media(max-width:600px){
+.offer-card{
+    padding:30px 20px;
+    gap:30px;
+}
+
+.offer-checklist{
+    grid-template-columns:1fr;
+}
+
+.offer-content h3{
+    font-size:1.7rem;
+}
+
+.offer-price strong{
+    font-size:2.8rem;
+}
+    section{
+        padding:65px 0;
+    }
+
+    .cards,
+    .service-grid,
+    .audience-grid,
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:2.45rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .hero-buttons .btn{
+        width:100%;
+    }
+
+    .video-placeholder,
+    .case-image{
+        min-height:360px;
+        height:360px;
+    }
+
+    .form-box{
+        padding:30px 20px;
+    }
+
+        .deliverable-card{
+        padding:35px 25px;
+    }
+
+    .trust-points{
+        grid-template-columns:1fr !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+<div class="container nav-inner">
+
+<a href="#" class="logo">CHARACTER AD STUDIO</a>
+
+<ul class="nav-links">
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#services">What I Create</a></li>
+<li><a href="#process">Process</a></li>
+</ul>
+
+<a href="#brief" class="nav-button">Get My Ad Concept</a>
+
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div>
+
+<span class="eyebrow">AI-Powered 3D Advertising</span>
+
+<h1>
+Give Your Brand a
+<span>Character</span>
+People Remember.
+</h1>
+
+<p class="hero-lead">
+I create short-form 3D character advertising videos using AI — built around your brand, product and story.
+</p>
+
+<p class="hero-support">
+Perfect for brands that want something more memorable than another generic social media ad.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#brief" class="btn btn-primary">
+GET MY AD CONCEPT
+</a>
+
+<a href="#portfolio" class="btn btn-outline">
+SEE HOW IT WORKS
+</a>
+
+</div>
+
+<p class="hero-proof">
+Custom character • Story • Animation • Ad-ready video
+</p>
+
+</div>
+
+
+<div class="hero-video">
+
+<div class="video-placeholder">
+
+<div class="video-label">
+FEATURED CHARACTER
+</div>
+
+<div class="play"></div>
+
+</div>
+
+<div class="video-caption">
+Meet Ava — a 3D character created for storytelling and advertising.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TRUST -->
+
+<div class="trust">
+<div class="container">
+<p>
+CHARACTER DESIGN • STORYTELLING • AI VIDEO • 3D ANIMATION • SOCIAL ADS
+</p>
+</div>
+</div>
+
+
+<!-- PROBLEM -->
+
+<section class="problem">
+
+<div class="container">
+
+<div class="section-title">
+
+<span class="eyebrow">THE PROBLEM</span>
+
+<h2>
+Your audience is scrolling past generic ads.
+</h2>
+
+<p>
+Beautiful graphics are everywhere. Stock footage is everywhere. Your brand needs something people actually remember.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-number">01</div>
+
+<h3>Generic Content</h3>
+
+<p>
+The same stock videos, templates and AI-generated visuals are being used by hundreds of brands.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-number">02</div>
+
+<h3>Forgettable Ads</h3>
+
+<p>
+People may see your advertisement — but they don't necessarily remember who made it.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-number">03</div>
+
+<h3>No Brand Character</h3>
+
+<p>
+Your product has a story. But without a recognizable visual identity, that story can disappear in the feed.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SOLUTION -->
+
+<section class="solution">
+
+<div class="container">
+
+<div class="solution-box">
+
+<div>
+
+<span class="eyebrow">THE SOLUTION</span>
+
+<h2>
+Turn your brand into a character people want to watch.
+</h2>
+
+<p>
+Instead of creating another ordinary product ad, we build a visual character and story around your brand.
+</p>
+
+<div class="highlight">
+A recognizable character can become a repeatable visual asset for your content and advertising.
+</div>
+
+</div>
+
+
+<ul class="solution-list">
+
+<li>Custom 3D character concept</li>
+<li>Brand-specific storytelling</li>
+<li>Short-form advertising video</li>
+<li>AI-assisted animation workflow</li>
+<li>Social-media-ready content</li>
+<li>Character consistency across scenes</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AVA CASE STUDY -->
+
+<section class="case" id="portfolio">
+
+<div class="container case-grid">
+
+<div class="case-image">
+
+<div class="case-play"></div>
+
+</div>
+
+
+<div class="case-content">
+
+<span class="eyebrow">FEATURED EXAMPLE</span>
+
+<div class="case-tag">CHARACTER CASE STUDY</div>
+
+<h2>
+Meet Ava.
+</h2>
+
+<p style="margin-bottom:18px;">
+Ava is a 3D animated character created as a storytelling example — showing how a consistent character can move through different scenes, emotions, environments and stories.
+</p>
+
+<p style="margin-bottom:28px;">
+The same approach can be adapted to your brand, product or service.
+</p>
+
+<a href="#brief" class="btn btn-primary">
+CREATE A CHARACTER FOR MY BRAND
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<div class="container">
+
+<div class="section-title">
+
+<span class="eyebrow">WHAT I CREATE</span>
+
+<h2>
+From character concept to finished ad.
+</h2>
+
+<p>
+Choose one piece of the process or let me create the complete character-driven advertisement.
+</p>
+
+</div>
+
+
+<div class="service-grid">
+
+<div class="service">
+<h3>3D Character Creation</h3>
+<p>Design a recognizable character around your brand identity and audience.</p>
+</div>
+
+<div class="service">
+<h3>Character Storytelling</h3>
+<p>Create a short story that makes the product or service part of the narrative.</p>
+</div>
+
+<div class="service">
+<h3>Product Advertising</h3>
+<p>Turn your product into the focus of a memorable character-driven advertisement.</p>
+</div>
+
+<div class="service">
+<h3>Social Media Ads</h3>
+<p>Short-form videos designed for Instagram, TikTok, LinkedIn and other social platforms.</p>
+</div>
+
+<div class="service">
+<h3>Explainer Videos</h3>
+<p>Use a character to explain your product, service or idea in a more engaging way.</p>
+</div>
+
+<div class="service">
+<h3>Character Content Series</h3>
+<p>Build a recurring character that can appear across multiple campaigns and episodes.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WHO IT'S FOR -->
+
+<section class="audience">
+
+<div class="container">
+
+<div class="section-title">
+
+<span class="eyebrow">WHO THIS IS FOR</span>
+
+<h2>
+Built for brands with something worth saying.
+</h2>
+
+</div>
+
+
+<div class="audience-grid">
+
+<div class="audience-item">Startups</div>
+<div class="audience-item">SaaS & Tech</div>
+<div class="audience-item">E-commerce Brands</div>
+<div class="audience-item">Personal Brands</div>
+<div class="audience-item">Consumer Products</div>
+<div class="audience-item">Healthcare & Wellness</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="process" id="process">
+
+<div class="container">
+
+<div class="section-title">
+
+<span class="eyebrow">HOW IT WORKS</span>
+
+<h2>
+From idea to character-driven ad.
+</h2>
+
+</div>
+
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">01</div>
+
+<h3>Tell Me About Your Brand</h3>
+
+<p>
+You share your product, audience and what you want the video to achieve.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">02</div>
+
+<h3>Character & Story</h3>
+
+<p>
+I develop the character concept, visual direction and advertising story.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">03</div>
+
+<h3>AI Production</h3>
+
+<p>
+The character, scenes, animation and audio are produced using an AI-assisted workflow.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">04</div>
+
+<h3>Final Ad</h3>
+
+<p>
+You receive a polished short-form video ready for your marketing campaign.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DELIVERABLES -->
+
+<section class="deliverables">
+
+<div class="container deliverable-grid">
+
+<div>
+
+<span class="eyebrow">WHAT YOU RECEIVE</span>
+
+<h2 style="font-size:2.8rem;">
+A complete character-driven ad built for your brand.
+</h2>
+<p style="margin-top:12px; font-weight:700; color:var(--navy);">
+Starting at $250 • Up to 15 seconds • 1 character • Up to 3 key scenes
+</p>
+<div class="checklist">
+
+<div class="check">Character concept</div>
+<div class="check">Story / ad concept</div>
+<div class="check">Key scenes</div>
+<div class="check">AI-generated visuals</div>
+<div class="check">Animation</div>
+<div class="check">Voice / sound direction</div>
+<div class="check">Final short-form video</div>
+<div class="check">Social-ready format</div>
+
+</div>
+<p style="margin-top:20px; font-size:.85rem;">
+<strong>Starting package:</strong> Includes one custom 3D character, a short ad concept, up to 15 seconds of final video, and up to 3 key scenes. 
+Longer videos, additional characters, complex scenes, or multiple revisions may require a custom quote.
+</p>
+</div>
+
+<div class="deliverable-card">
+
+<h3>
+One character can become an entire content universe.
+</h3>
+
+<p>
+Instead of creating one disposable advertisement, you can build a recognizable visual character that returns in future campaigns, stories and social content.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- OFFER -->
+
+<section class="offer">
+
+<div class="container">
+
+<div class="section-title">
+
+<span class="eyebrow">THE SIGNATURE OFFER</span>
+
+<h2>
+AI Character Ad
+</h2>
+
+<p>
+A custom short-form 3D character advertisement built around your brand, product and story.
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<div class="offer-content">
+
+<span class="offer-label">CUSTOM CHARACTER-DRIVEN AD</span>
+
+<h3>
+Turn your product into a story people remember.
+</h3>
+
+<p>
+From character concept to finished social-ready video, I create a complete character-driven advertising experience tailored to your brand.
+</p>
+
+<div class="offer-checklist">
+
+<div>✓ Custom 3D character concept</div>
+<div>✓ Advertising story and concept</div>
+<div>✓ Character-consistent scenes</div>
+<div>✓ AI-generated 3D visuals</div>
+<div>✓ Animation and sound direction</div>
+<div>✓ Final social-ready video</div>
+
+</div>
+
+</div>
+
+<div class="offer-price">
+
+<span>STARTING FROM</span>
+
+<strong>$250</strong>
+<p>
+Includes a custom 3D character, up to 15 seconds of video, up to 3 scenes, and 1 revision. Longer or more complex projects receive a custom quote.
+</p>
+
+<a href="#brief" class="btn btn-primary">
+GET MY $250 AD CONCEPT
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- CTA -->
+
+<section class="cta">
+
+<div class="container">
+
+<span class="eyebrow">LET'S CREATE YOUR AD</span>
+
+<h2>
+Your product deserves an ad people remember.
+</h2>
+
+<p>
+Tell me what you sell, who you're trying to reach, and what you want your ad to achieve. I'll turn your idea into a character-driven 3D advertising concept.
+</p>
+
+<a href="#brief" class="btn btn-primary">
+GET MY $250 AD CONCEPT
+</a>
+
+<div class="cta-note">
+No commitment • Tell me about your idea • I'll review your brief
+</div>
+
+</section>
+
+
+<!-- BRIEF FORM -->
+
+<section class="form-section" id="brief">
+
+<div class="container">
+<div class="trust-points" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px;">
+
+<div style="background:white; border:1px solid var(--border); border-radius:14px; padding:18px; text-align:center;">
+<strong style="color:var(--navy); display:block; margin-bottom:5px;">Custom Concept</strong>
+<span style="font-size:.78rem; color:var(--muted);">Built around your brand</span>
+</div>
+
+<div style="background:white; border:1px solid var(--border); border-radius:14px; padding:18px; text-align:center;">
+<strong style="color:var(--navy); display:block; margin-bottom:5px;">15-Second Starter</strong>
+<span style="font-size:.78rem; color:var(--muted);">Perfect for social ads</span>
+</div>
+
+<div style="background:white; border:1px solid var(--border); border-radius:14px; padding:18px; text-align:center;">
+<strong style="color:var(--navy); display:block; margin-bottom:5px;">No Payment Upfront</strong>
+<span style="font-size:.78rem; color:var(--muted);">Brief first, quote second</span>
+</div>
+
+</div>
+<div class="form-box">
+
+<h2>
+Let's Create Your Ad Concept
+</h2>
+
+<p class="form-intro">
+Tell me a little about your brand, product and goals. I'll use your answers to develop a character-driven advertising concept tailored to your business.
+</p>
+
+
+<form action="https://formsubmit.co/wardahamdanw@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New AI Character Ad Lead">
+
+<input type="hidden" name="_captcha" value="false">
+
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://wardahamdanw.github.io/character-ad-studio/thank-you.html">
+
+<div class="form-group">
+
+<label>Your Name</label>
+
+<input
+type="text"
+name="name"
+placeholder="Your name"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+placeholder="you@company.com"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Brand / Company</label>
+
+<input
+type="text"
+name="company"
+placeholder="Your brand name">
+
+</div>
+
+
+<div class="form-group">
+<label>What are you promoting?</label>
+
+<input
+type="text"
+name="product"
+placeholder="Product, service, app, brand or offer"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>What type of video are you interested in?</label>
+
+<select name="video_type">
+
+<option>Product Advertisement</option>
+<option>Social Media Ad</option>
+<option>Explainer Video</option>
+<option>Character Content Series</option>
+<option>Not sure yet</option>
+
+</select>
+<div class="form-group">
+
+<label>What is the main goal of this video?</label>
+
+<select name="goal" required>
+
+<option value="" disabled selected>Select your main goal</option>
+<option>Get more sales</option>
+<option>Generate leads</option>
+<option>Increase brand awareness</option>
+<option>Launch a new product</option>
+<option>Grow on social media</option>
+<option>Explain my product or service</option>
+<option>Not sure yet</option>
+
+</select>
+
+</div>
+</div>
+
+
+<div class="form-group">
+
+<label>Tell me about your idea</label>
+
+<textarea
+name="message"
+placeholder="What would you like the character/video to do?"></textarea>
+
+</div>
+<div class="form-group">
+
+
+</select>
+
+</div>
+
+<button class="btn btn-primary form-submit" type="submit">
+GET MY AD CONCEPT
+</button>
+<p style="text-align:center; margin-top:12px; font-size:.78rem;">
+No payment required to submit your brief. I’ll review your idea and confirm the best package before production.
+</p>
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 Character Ad Studio. AI-powered character advertising.
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
